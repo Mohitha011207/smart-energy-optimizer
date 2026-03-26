@@ -1,218 +1,159 @@
-# ⚡ Smart Home Energy Optimizer
+# Smart Home Energy Optimizer
 
-> AI-powered energy forecasting, peak/off-peak analysis, and smart savings recommendations for Indian households.
-
-![Python](https://img.shields.io/badge/Python-3.11+-blue?style=flat-square&logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.x-red?style=flat-square&logo=streamlit)
-![Prophet](https://img.shields.io/badge/Prophet-ML-orange?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+An AI-driven application for forecasting household energy consumption, analyzing appliance usage, and optimizing electricity costs.
 
 ---
 
-## 📌 Overview
+## Overview
 
-Smart Home Energy Optimizer is a machine learning web application that forecasts household energy consumption using Facebook's **Prophet** time series model. It provides personalized cost estimates, dynamic appliance usage breakdowns, and peak/off-peak tariff analysis — all with a fully customizable UI theme.
+The Smart Home Energy Optimizer is a machine learning-based web application designed to predict future energy consumption and provide actionable insights for efficient energy usage.
 
-Built as a final year project for a college project expo.
+The system utilizes the Prophet time-series forecasting model to analyze historical consumption patterns and generate accurate predictions. In addition to forecasting, the application offers appliance-level analysis, cost estimation, and peak/off-peak tariff optimization.
 
----
-
-## 🚀 Features
-
-| Feature | Description |
-|---|---|
-| 📈 **Energy Forecasting** | Prophet model predicts daily kWh for up to 60 days |
-| 🌡️ **Real Regressors** | Temperature, season, household size, weekend flag all feed into the model |
-| 🔌 **Dynamic Appliance Graph** | Bar chart updates based on temperature, days, and household size |
-| ⏰ **Peak/Off-Peak Analysis** | User sets their own tariff windows — cost split + appliance schedule generated |
-| 💰 **Cost & Savings** | Daily and monthly cost estimates with optimization potential |
-| 🤖 **AI Energy Advisor** | Context-aware tips based on city, temperature, and usage |
-| 💬 **Energy Chatbot** | Data-aware assistant that answers questions about bills, appliances, peak hours |
-| 🎨 **Theme Customizer** | 5 built-in presets + fully custom color picker |
-| 📄 **Downloadable Report** | CSV export with all metrics including peak/off-peak breakdown |
+The application is built with an interactive user interface using Streamlit, enabling users to explore predictions, adjust parameters, and receive intelligent recommendations.
 
 ---
 
-## 🗂️ Project Structure
+## Key Features
 
-```
+- Energy consumption forecasting using Prophet (time-series model)
+- Appliance-wise energy usage analysis
+- Cost estimation with savings calculation
+- Peak and off-peak tariff analysis
+- Context-based recommendations (temperature, household size, city)
+- Interactive dashboard with visualizations (Plotly)
+- Downloadable reports in CSV format
+- Basic chatbot for user queries
+
+---
+
+## Project Structure
+
+
 smart-energy-optimizer/
 │
+├── app/
+│ ├── app.py
+│ └── predict.py
+│
 ├── data/
-│   └── smart_home_energy_consumption_large.csv   # Dataset (see below)
+│ └── smart_home_energy_consumption_large.csv
 │
 ├── models/
-│   ├── prophet_model.pkl       # Trained Prophet model (generated after training)
-│   └── daily_stats.pkl         # Baseline stats (generated after training)
+│ ├── prophet_model.pkl
+│ └── daily_stats.pkl
 │
-├── app/
-│   ├── app.py                  # Streamlit frontend
-│   └── predict.py              # Prediction logic, peak analysis, chatbot
-│
-├── model_training.ipynb        # Jupyter notebook for training the model
+├── model_training.ipynb
 ├── requirements.txt
 └── README.md
-```
+
 
 ---
 
-## ⚙️ Setup & Installation
+## Installation
 
-### 1. Clone the repository
+Clone the repository:
+
 ```bash
 git clone https://github.com/YOUR_USERNAME/smart-energy-optimizer.git
 cd smart-energy-optimizer
-```
 
-### 2. Create a virtual environment
-```bash
+Create a virtual environment:
+
 python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # Mac/Linux
-```
+venv\Scripts\activate
 
-### 3. Install dependencies
-```bash
+Install dependencies:
+
 pip install -r requirements.txt
-```
+Dataset
 
-### 4. Add the dataset
-Download the dataset and place it at:
-```
+Download the dataset and place it in the following directory:
+
 data/smart_home_energy_consumption_large.csv
-```
-> 📎 Dataset link: *(add your Google Drive or Kaggle link here)*
 
-### 5. Train the model
-Open and run all cells in:
-```
+Dataset source: (Add your Kaggle or Google Drive link here)
+
+Model Training
+
+Run the Jupyter Notebook:
+
 model_training.ipynb
-```
-This generates `models/prophet_model.pkl` and `models/daily_stats.pkl`.
 
-### 6. Run the app
-```bash
+This will generate:
+
+models/prophet_model.pkl
+models/daily_stats.pkl
+Running the Application
 streamlit run app/app.py
-```
+Model Description
+
+The application uses the Prophet model for time-series forecasting. The model is enhanced with additional regressors to improve prediction accuracy:
+
+Temperature
+Household size
+Seasonal factors
+Weekend indicators
+Monthly trends
+
+These features allow the model to adapt predictions based on real-world conditions rather than relying solely on historical trends.
+
+Peak and Off-Peak Analysis
+
+The application allows users to define custom tariff windows:
+
+Peak hours (higher cost)
+Off-peak hours (reduced cost)
+
+Based on these inputs, the system:
+
+Calculates cost distribution
+Suggests optimal appliance usage schedules
+Estimates potential savings
+Technologies Used
+Python
+Pandas, NumPy
+Prophet (Machine Learning)
+Streamlit (Frontend)
+Plotly (Visualization)
+Scikit-learn (Evaluation)
+Pickle (Model storage)
+Future Enhancements
+
+Uthukota Mohitha
+
+1st year,2nd sem
+
+License
+
+This project is intended for academic and educational purposes.
+
 
 ---
 
-## 🧠 How the Model Works
+# ✅ What makes this better
 
-The app uses **Facebook Prophet** — a time series forecasting model — trained on real household energy data.
-
-Unlike a basic Prophet setup, this model uses **additional regressors** that actually affect predictions:
-
-| Regressor | Effect |
-|---|---|
-| `temperature` | Higher temps increase AC/cooling load |
-| `temp_squared` | Non-linear effect — extreme heat/cold spikes usage more |
-| `household_size` | More people = more appliance usage |
-| `season_encoded` | Winter/Summer/Spring/Fall affect heating and cooling |
-| `is_weekend` | Weekends have different usage patterns |
-| `month` | Captures annual seasonality |
-| `avg_hour` | Peak usage time of day |
-
-This means when you change the temperature slider from 20°C to 40°C, the **forecast actually changes** — it's not just a display update.
+✔ Formal tone (no unnecessary emojis)  
+✔ Clean sections  
+✔ Proper headings  
+✔ Industry-style explanation  
+✔ Clear commands (copy-paste ready)  
 
 ---
 
-## ⏰ Peak / Off-Peak Analysis
+# 🔧 What YOU need to edit
 
-Users set their own tariff windows using sliders:
-- **Peak hours** (e.g. 6pm–10pm) → 50% more expensive per unit
-- **Off-peak hours** (e.g. 12am–6am) → 30% cheaper per unit
+Replace:
 
-The app then:
-1. Splits daily cost across all three windows
-2. Shows a donut chart of the cost breakdown
-3. Generates a per-appliance schedule recommending **when to use each appliance**
-4. Calculates how much you save by shifting flexible appliances (washing machine, dishwasher, oven, computer) to off-peak
+- `YOUR_USERNAME`
+- `[Your Name]`
+- Dataset link  
 
 ---
 
-## 🔌 Dynamic Appliance Breakdown
+# 🚀 Final Step
 
-The appliance bar chart is **not static** — it recalculates every time you change:
-- **Temperature** → AC usage rises sharply above 28°C; Heater rises below 18°C
-- **Days** → Longer forecast affects cumulative usage slightly
-- **Household size** → Larger households use more across all appliances
-
-Bars are color-coded:
-- 🔴 High (>2.5 kWh)
-- 🟡 Medium (1–2.5 kWh)
-- 🟢 Low (<1 kWh)
-
----
-
-## 📦 Requirements
-
-```
-streamlit
-prophet
-pandas
-numpy
-matplotlib
-plotly
-scikit-learn
-```
-
-Install all with:
 ```bash
-pip install -r requirements.txt
-```
-
----
-
-## 🖼️ Screenshots
-
-> *(Add screenshots of your app here after running it)*
-> Drag images into this section on GitHub
-
----
-
-## 🏙️ Supported Cities
-
-| City | Season Mapping |
-|---|---|
-| Hyderabad | Summer |
-| Bangalore | Spring/Monsoon |
-| Delhi | Winter |
-| Mumbai | Summer |
-
----
-
-## 📊 Dataset
-
-The dataset contains smart home energy readings with the following columns:
-
-| Column | Description |
-|---|---|
-| `Home ID` | Unique household identifier |
-| `Appliance Type` | Type of appliance (AC, Heater, Fridge, etc.) |
-| `Energy Consumption (kWh)` | Energy used per reading |
-| `Date` + `Time` | Timestamp of reading |
-| `Outdoor Temperature (°C)` | Temperature at time of reading |
-| `Season` | Season label |
-| `Household Size` | Number of people in home |
-
----
-
-## 🤝 Contributing
-
-Pull requests are welcome! For major changes, please open an issue first.
-
----
-
-## 📄 License
-
-MIT License — feel free to use and modify for your own projects.
-
----
-
-## 👨‍💻 Author
-
-Made with ☕ and a lot of debugging.  
-**Uthukota Mohitha** 
-
-> *"The best energy is the energy you don't waste."*
+git add README.md
+git commit -m "Professional README update"
+git push
