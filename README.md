@@ -130,30 +130,4 @@ This project is intended for academic and educational purposes.
 
 
 ---
-
-# ✅ What makes this better
-
-✔ Formal tone (no unnecessary emojis)  
-✔ Clean sections  
-✔ Proper headings  
-✔ Industry-style explanation  
-✔ Clear commands (copy-paste ready)  
-
----
-
-# 🔧 What YOU need to edit
-
-Replace:
-
-- `YOUR_USERNAME`
-- `[Your Name]`
-- Dataset link  
-
----
-
-# 🚀 Final Step
-
-```bash
-git add README.md
-git commit -m "Professional README update"
-git push
+"The best energy is the energy you don't waste."gi
