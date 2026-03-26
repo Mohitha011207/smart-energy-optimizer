@@ -1,0 +1,30 @@
+# Virtual environment
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Trained models (large files — regenerate with training notebook)
+models/prophet_model.pkl
+models/daily_stats.pkl
+models/appliance_encoder.pkl
+
+# Dataset (large file — share via Google Drive link in README)
+data/smart_home_energy_consumption_large.csv
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
